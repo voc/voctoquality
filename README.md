@@ -32,7 +32,7 @@ git clone https://github.com/voc/voctoquality.git
 cd voctoquality
 ```
 
-### Preparing the environment
+### Running the test environment
 First we need to setup our standardized test environment inside docker
 
 **Either use the prebuilt container from docker hub**
@@ -44,12 +44,7 @@ First we need to setup our standardized test environment inside docker
 **Or build the container yourself**
 ```bash
 docker build --tag voctoquality .
-docker run \
-  --rm \
-  --privileged \
-  -v /dev/dri:/dev/dri \
-  -v `pwd`:/root \
-  -it voctoquality /bin/bash
+./run.sh voctoquality
 ```
 
 In our container environment we now have all required libraries present to run reproducible quality comparisons.
